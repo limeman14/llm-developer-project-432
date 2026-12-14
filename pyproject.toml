@@ -1,0 +1,29 @@
+[project]
+name = "card-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "celery>=5.4,<6",
+    "fastapi>=0.115",
+    "openai>=1.50",
+    "openai-agents>=0.2,<1",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "structlog>=24.1",
+    "temporalio>=1.14,<2",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+# Классический набор ruff: ошибки и неиспользуемые имена. Остальные правила студент
+# включает сам, когда решит, какой стиль держит проект.
+select = ["E4", "E7", "E9", "F"]
